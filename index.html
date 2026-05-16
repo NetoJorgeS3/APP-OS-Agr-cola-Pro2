@@ -1,0 +1,1255 @@
+<!-- ========================================= -->
+<!-- CÓDIGO COMPLETO ATUALIZADO - OS AGRÍCOLA -->
+<!-- ========================================= -->
+
+<!-- SUBSTITUA TODO O SEU ARQUIVO HTML POR ESTE -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🌾 OS Agrícola Pro | Nilton Serviços Agrícolas</title>
+
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        :root{
+            --primary:#2e7d32;
+            --primary-dark:#1b5e20;
+            --primary-light:#4caf50;
+            --accent:#ffa000;
+            --danger:#e53935;
+            --gray-bg:#f4f6f9;
+            --card-white:#ffffff;
+            --text-dark:#1e2a3e;
+            --text-muted:#5a6e7c;
+            --border-light:#e0e7ef;
+            --shadow-sm:0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        body{
+            font-family:'Segoe UI',Roboto,sans-serif;
+            background:var(--gray-bg);
+            color:var(--text-dark);
+            padding-bottom:90px;
+        }
+
+        .app-header{
+            background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+            color:#fff;
+            padding:18px;
+            text-align:center;
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .app-header h1{
+            font-size:1.5rem;
+        }
+
+        .app-header p{
+            font-size:0.8rem;
+            opacity:0.9;
+        }
+
+        .bottom-nav{
+            display:flex;
+            position:fixed;
+            bottom:0;
+            width:100%;
+            background:#fff;
+            z-index:100;
+            box-shadow:0 -2px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-item{
+            flex:1;
+            border:none;
+            background:none;
+            padding:12px 0;
+            font-size:0.75rem;
+            cursor:pointer;
+            color:#777;
+            font-weight:600;
+        }
+
+        .nav-item.active{
+            color:var(--primary);
+            border-top:3px solid var(--primary);
+        }
+
+        .tab{
+            display:none;
+            padding:18px;
+        }
+
+        .card{
+            background:#fff;
+            padding:18px;
+            border-radius:20px;
+            margin-bottom:18px;
+            box-shadow:var(--shadow-sm);
+        }
+
+        .card-title{
+            font-size:1.1rem;
+            margin-bottom:15px;
+            font-weight:700;
+            color:var(--primary-dark);
+        }
+
+        label{
+            display:block;
+            margin-top:12px;
+            margin-bottom:5px;
+            font-size:0.75rem;
+            font-weight:700;
+            color:var(--text-muted);
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border-radius:14px;
+            border:1px solid #ddd;
+            font-size:0.95rem;
+        }
+
+        .double-group{
+            display:flex;
+            gap:12px;
+        }
+
+        .double-group > div{
+            flex:1;
+        }
+
+        .btn{
+            width:100%;
+            border:none;
+            border-radius:40px;
+            padding:12px;
+            font-weight:700;
+            margin-top:12px;
+            cursor:pointer;
+        }
+
+        .btn-primary{
+            background:var(--primary);
+            color:#fff;
+        }
+
+        .btn-secondary{
+            background:#cfd8dc;
+        }
+
+        .btn-accent{
+            background:var(--accent);
+        }
+
+        .btn-danger{
+            background:var(--danger);
+            color:#fff;
+        }
+
+        .btn-outline{
+            border:2px solid var(--primary);
+            background:transparent;
+            color:var(--primary);
+        }
+
+        .btn-sm{
+            width:auto;
+            padding:8px 12px;
+            font-size:0.75rem;
+        }
+
+        .list-item{
+            background:#fff;
+            border-radius:14px;
+            padding:14px;
+            margin-bottom:10px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-left:4px solid var(--primary);
+        }
+
+        .item-actions{
+            display:flex;
+            gap:8px;
+        }
+
+        .icon-btn{
+            border:none;
+            background:#f1f1f1;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            cursor:pointer;
+        }
+
+        .pausa-group{
+            background:#f9fafb;
+            padding:12px;
+            border-radius:14px;
+            margin-top:10px;
+            border-left:4px solid var(--accent);
+        }
+
+        .remove-pausa-btn{
+            margin-top:8px;
+            border:none;
+            background:none;
+            color:var(--danger);
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .filter-bar{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+
+        .filter-bar select,
+        .filter-bar input,
+        .filter-bar button{
+            flex:1;
+            min-width:120px;
+        }
+
+        .os-item{
+            background:#f9fbe7;
+            border:1px solid #e6ee9c;
+            padding:12px;
+            border-radius:14px;
+            margin-bottom:10px;
+        }
+
+        .extrato-header-empresa{
+            text-align:center;
+            margin-bottom:20px;
+            border-bottom:2px solid #2e7d32;
+            padding-bottom:12px;
+        }
+
+        .extrato-cliente{
+            background:#fff;
+            margin-bottom:20px;
+            border-radius:12px;
+            overflow:hidden;
+            border:1px solid #ddd;
+        }
+
+        .cliente-titulo{
+            background:#f1f8e9;
+            padding:12px;
+            font-weight:bold;
+        }
+
+        .extrato-table-mobile{
+            width:100%;
+            border-collapse:collapse;
+            font-size:0.7rem;
+        }
+
+        .extrato-table-mobile th,
+        .extrato-table-mobile td{
+            border:1px solid #eee;
+            padding:6px;
+        }
+
+        .total-row-extrato{
+            background:#fff8e1;
+            padding:10px;
+            display:flex;
+            justify-content:space-between;
+            font-weight:bold;
+        }
+
+        .modal-extrato{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.8);
+            z-index:999;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .modal-extrato-content{
+            background:#fff;
+            width:100%;
+            max-width:500px;
+            max-height:90vh;
+            overflow:auto;
+            border-radius:20px;
+        }
+
+        .modal-actions{
+            display:flex;
+            gap:10px;
+            padding:12px;
+            position:sticky;
+            bottom:0;
+            background:#fff;
+        }
+
+        .loading-overlay{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.6);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:9999;
+            color:#fff;
+            font-size:1.2rem;
+        }
+
+        @media(max-width:550px){
+            .double-group{
+                flex-direction:column;
+            }
+
+            .filter-bar{
+                flex-direction:column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-header">
+    <h1>🌾 OS Agrícola Pro</h1>
+    <p>Nilton Serviços Agrícolas</p>
+</div>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" data-tab="osTab">📋<br>OS</button>
+    <button class="nav-item" data-tab="clientesTab">👥<br>Clientes</button>
+    <button class="nav-item" data-tab="servicosTab">🔧<br>Serviços</button>
+    <button class="nav-item" data-tab="calcTab">🧮<br>Simulador</button>
+    <button class="nav-item" data-tab="historicoTab">📊<br>Histórico</button>
+</nav>
+
+<!-- ================= TAB OS ================= -->
+<div id="osTab" class="tab" style="display:block;">
+    <div class="card">
+        <div class="card-title">📝 Nova Ordem de Serviço</div>
+
+        <label>📅 Data</label>
+        <input type="date" id="dataOS">
+
+        <label>👤 Cliente</label>
+        <select id="clienteSelect"></select>
+
+        <label>⚙️ Serviço</label>
+        <select id="servicoSelect"></select>
+
+        <div class="double-group">
+            <div>
+                <label>🕒 Início</label>
+                <input type="time" id="inicioTime">
+            </div>
+
+            <div>
+                <label>🕕 Fim</label>
+                <input type="time" id="fimTime">
+            </div>
+        </div>
+
+        <label>⏸️ Pausas</label>
+
+        <div id="pausasContainer"></div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btnAdicionarPausa">
+            ➕ Adicionar Pausa
+        </button>
+
+        <label>💰 Desconto (R$)</label>
+        <input type="number" id="descontoOS" value="0" step="0.01">
+
+        <button class="btn btn-primary" id="btnSalvarOS">
+            ✅ Salvar Serviço
+        </button>
+
+        <button class="btn btn-secondary" id="btnLimparOS">
+            🧹 Limpar Campos
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📌 Últimas OS</div>
+        <div id="ultimasOSPreview"></div>
+    </div>
+</div>
+
+<!-- ================= CLIENTES ================= -->
+<div id="clientesTab" class="tab">
+
+    <div class="card">
+        <div class="card-title">👥 Clientes</div>
+
+        <input type="hidden" id="editClienteIndex" value="-1">
+
+        <input type="text" id="nomeCliente" placeholder="Nome do cliente">
+
+        <input type="tel" id="telCliente" placeholder="Telefone">
+
+        <button class="btn btn-primary" id="btnSaveCliente">
+            💾 Salvar Cliente
+        </button>
+
+        <button class="btn btn-secondary" id="btnCancelClienteEdit" style="display:none;">
+            Cancelar
+        </button>
+    </div>
+
+    <div id="listaClientesContainer"></div>
+</div>
+
+<!-- ================= SERVIÇOS ================= -->
+<div id="servicosTab" class="tab">
+
+    <div class="card">
+        <div class="card-title">⚙️ Serviços</div>
+
+        <input type="hidden" id="editServicoIndex" value="-1">
+
+        <input type="text" id="nomeServicoInput" placeholder="Nome do serviço">
+
+        <input type="number" id="valorServicoInput" placeholder="Valor por hora">
+
+        <button class="btn btn-primary" id="btnSaveServico">
+            ➕ Salvar Serviço
+        </button>
+
+        <button class="btn btn-secondary" id="btnCancelServicoEdit" style="display:none;">
+            Cancelar
+        </button>
+    </div>
+
+    <div id="listaServicosContainer"></div>
+</div>
+
+<!-- ================= SIMULADOR ================= -->
+<div id="calcTab" class="tab">
+
+    <div class="card">
+        <div class="card-title">🧮 Simulador</div>
+
+        <label>Serviço</label>
+        <select id="servicoCalcSelect"></select>
+
+        <label>Horas</label>
+        <input type="text" id="horasTrabalhadas" placeholder="Ex: 03:30">
+
+        <button class="btn btn-accent" id="btnCalcular">
+            Calcular
+        </button>
+
+        <div id="resultadoSimulador" style="margin-top:20px;font-size:1.3rem;font-weight:bold;text-align:center;"></div>
+    </div>
+</div>
+
+<!-- ================= HISTÓRICO ================= -->
+<div id="historicoTab" class="tab">
+
+    <div class="card">
+
+        <div class="card-title">🔎 Filtros</div>
+
+        <div class="filter-bar">
+
+            <select id="filtroClienteSelect">
+                <option value="">Todos os clientes</option>
+            </select>
+
+            <input type="date" id="filtroDataInicio">
+
+            <input type="date" id="filtroDataFim">
+
+            <button class="btn btn-primary" id="btnFiltrar">
+                Filtrar
+            </button>
+
+            <button class="btn btn-secondary" id="btnLimparFiltros">
+                Limpar
+            </button>
+
+        </div>
+
+        <button class="btn btn-accent" id="btnVisualizarExtrato">
+            📄 Visualizar Extrato
+        </button>
+
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 Últimos Serviços</div>
+        <div id="listaHistoricoResumida"></div>
+    </div>
+</div>
+
+<script>
+
+const STORAGE = {
+    clientes:'agro_clientes',
+    servicos:'agro_servicos',
+    historico:'agro_historico'
+};
+
+let clientes = JSON.parse(localStorage.getItem(STORAGE.clientes)) || [];
+let servicos = JSON.parse(localStorage.getItem(STORAGE.servicos)) || [];
+let historico = JSON.parse(localStorage.getItem(STORAGE.historico)) || [];
+
+const $ = id => document.getElementById(id);
+
+let pausasList = [];
+
+function escapeHtml(str){
+    if(!str) return '';
+    return str.replace(/[&<>]/g,m=>({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;'
+    })[m]);
+}
+
+function formatMoneyBR(valor){
+    return 'R$ ' + valor.toLocaleString('pt-BR',{
+        minimumFractionDigits:2
+    });
+}
+
+function toHorasDecimal(str){
+    if(!str) return 0;
+
+    if(str.includes(':')){
+        let [h,m] = str.split(':').map(Number);
+        return h + (m/60);
+    }
+
+    return parseFloat(str) || 0;
+}
+
+function decimalToHoursMinutes(decimal){
+    let h = Math.floor(decimal);
+    let m = Math.round((decimal-h)*60);
+
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+function refreshClientesSelect(){
+
+    $('clienteSelect').innerHTML =
+        '<option value="">Selecione</option>' +
+        clientes.map((c,i)=>
+            `<option value="${i}">
+                ${escapeHtml(c.nome)}
+            </option>`
+        ).join('');
+
+    $('filtroClienteSelect').innerHTML =
+        '<option value="">Todos os clientes</option>' +
+        clientes.map(c=>
+            `<option value="${c.nome}">
+                ${escapeHtml(c.nome)}
+            </option>`
+        ).join('');
+}
+
+function refreshServicosSelects(){
+
+    let html =
+        '<option value="">Selecione</option>' +
+        servicos.map((s,i)=>
+            `<option value="${i}">
+                ${escapeHtml(s.nome)} - ${formatMoneyBR(s.valor)}/h
+            </option>`
+        ).join('');
+
+    $('servicoSelect').innerHTML = html;
+    $('servicoCalcSelect').innerHTML = html;
+}
+
+function renderClientesList(){
+
+    let container = $('listaClientesContainer');
+
+    if(clientes.length === 0){
+        container.innerHTML = '<div class="card">Nenhum cliente.</div>';
+        return;
+    }
+
+    container.innerHTML = clientes.map((c,i)=>`
+        <div class="list-item">
+            <div>
+                <strong>${escapeHtml(c.nome)}</strong><br>
+                <small>${escapeHtml(c.tel || '')}</small>
+            </div>
+
+            <div class="item-actions">
+                <button class="icon-btn" onclick="editarCliente(${i})">✏️</button>
+                <button class="icon-btn" onclick="excluirCliente(${i})">🗑️</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderServicosList(){
+
+    let container = $('listaServicosContainer');
+
+    if(servicos.length === 0){
+        container.innerHTML = '<div class="card">Nenhum serviço.</div>';
+        return;
+    }
+
+    container.innerHTML = servicos.map((s,i)=>`
+        <div class="list-item">
+            <div>
+                <strong>${escapeHtml(s.nome)}</strong><br>
+                <small>${formatMoneyBR(s.valor)}/hora</small>
+            </div>
+
+            <div class="item-actions">
+                <button class="icon-btn" onclick="editarServico(${i})">✏️</button>
+                <button class="icon-btn" onclick="excluirServico(${i})">🗑️</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderPausasInputs(){
+
+    const container = $('pausasContainer');
+
+    if(pausasList.length === 0){
+
+        container.innerHTML =
+            '<div style="font-size:0.8rem;color:#777;">Nenhuma pausa adicionada.</div>';
+
+        return;
+    }
+
+    container.innerHTML = pausasList.map((p,idx)=>`
+        <div class="pausa-group">
+
+            <div class="double-group">
+
+                <div>
+                    <label>Início</label>
+                    <input type="time"
+                        class="pausa-inicio"
+                        value="${p.inicio}">
+                </div>
+
+                <div>
+                    <label>Fim</label>
+                    <input type="time"
+                        class="pausa-fim"
+                        value="${p.fim}">
+                </div>
+
+            </div>
+
+            <button type="button"
+                class="remove-pausa-btn"
+                data-idx="${idx}">
+                🗑️ Remover
+            </button>
+
+        </div>
+    `).join('');
+
+    document.querySelectorAll('.pausa-inicio')
+        .forEach((el,i)=>{
+            el.addEventListener('change',e=>{
+                pausasList[i].inicio = e.target.value;
+            });
+        });
+
+    document.querySelectorAll('.pausa-fim')
+        .forEach((el,i)=>{
+            el.addEventListener('change',e=>{
+                pausasList[i].fim = e.target.value;
+            });
+        });
+
+    document.querySelectorAll('.remove-pausa-btn')
+        .forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                pausasList.splice(btn.dataset.idx,1);
+                renderPausasInputs();
+            });
+        });
+}
+
+function addNovaPausa(){
+
+    pausasList.push({
+        inicio:'',
+        fim:''
+    });
+
+    renderPausasInputs();
+}
+
+function calcularTotalPausas(){
+
+    let total = 0;
+
+    pausasList.forEach(p=>{
+
+        let ini = toHorasDecimal(p.inicio);
+        let fim = toHorasDecimal(p.fim);
+
+        if(fim > ini){
+            total += (fim - ini);
+        }
+    });
+
+    return total;
+}
+
+function salvarOS(){
+
+    let clienteIdx = $('clienteSelect').value;
+    let servicoIdx = $('servicoSelect').value;
+
+    if(clienteIdx === '') return alert('Selecione cliente');
+    if(servicoIdx === '') return alert('Selecione serviço');
+
+    let cliente = clientes[clienteIdx];
+    let servico = servicos[servicoIdx];
+
+    let inicio = $('inicioTime').value;
+    let fim = $('fimTime').value;
+
+    let horas = toHorasDecimal(fim) -
+                 toHorasDecimal(inicio);
+
+    horas -= calcularTotalPausas();
+
+    if(horas <= 0){
+        return alert('Horas inválidas');
+    }
+
+    let desconto = parseFloat($('descontoOS').value) || 0;
+
+    let total = (horas * servico.valor) - desconto;
+
+    historico.unshift({
+        id:Date.now(),
+        data:$('dataOS').value,
+        cliente:cliente.nome,
+        clienteTel:cliente.tel || '',
+        servicoNome:servico.nome,
+        valorHora:servico.valor,
+        inicio,
+        fim,
+        pausas:pausasList.map(p=>`${p.inicio}-${p.fim}`).join(', '),
+        horasEfetivas:horas,
+        desconto,
+        total
+    });
+
+    localStorage.setItem(STORAGE.historico,JSON.stringify(historico));
+
+    limparCamposOS();
+
+    refreshAll();
+
+    alert('✅ OS salva com sucesso!');
+}
+
+function limparCamposOS(){
+
+    $('inicioTime').value = '';
+    $('fimTime').value = '';
+    $('descontoOS').value = '0';
+
+    pausasList = [];
+
+    renderPausasInputs();
+}
+
+function renderUltimasOS(){
+
+    let container = $('ultimasOSPreview');
+
+    if(historico.length === 0){
+        container.innerHTML = 'Nenhuma OS.';
+        return;
+    }
+
+    container.innerHTML = historico.slice(0,10).map(os=>`
+        <div class="os-item">
+
+            <strong>${escapeHtml(os.cliente)}</strong><br>
+
+            <small>
+                ${os.data}
+                |
+                ${escapeHtml(os.servicoNome)}
+                |
+                ${decimalToHoursMinutes(os.horasEfetivas)}
+            </small>
+
+            <div style="margin-top:10px;">
+                <strong>${formatMoneyBR(os.total)}</strong>
+            </div>
+
+            <div style="margin-top:10px;display:flex;gap:10px;">
+                <button class="btn btn-accent btn-sm"
+                    onclick="editarOS(${os.id})">
+                    ✏️
+                </button>
+
+                <button class="btn btn-danger btn-sm"
+                    onclick="excluirOS(${os.id})">
+                    🗑️
+                </button>
+            </div>
+
+        </div>
+    `).join('');
+}
+
+window.excluirOS = id => {
+
+    if(confirm('Excluir OS?')){
+
+        historico = historico.filter(os=>os.id !== id);
+
+        localStorage.setItem(
+            STORAGE.historico,
+            JSON.stringify(historico)
+        );
+
+        refreshAll();
+    }
+};
+
+window.editarOS = id => {
+
+    let os = historico.find(x=>x.id === id);
+
+    if(!os) return;
+
+    historico = historico.filter(x=>x.id !== id);
+
+    localStorage.setItem(
+        STORAGE.historico,
+        JSON.stringify(historico)
+    );
+
+    $('dataOS').value = os.data;
+
+    $('inicioTime').value = os.inicio;
+    $('fimTime').value = os.fim;
+    $('descontoOS').value = os.desconto;
+
+    let cliIdx = clientes.findIndex(c=>c.nome === os.cliente);
+    if(cliIdx >= 0) $('clienteSelect').value = cliIdx;
+
+    let servIdx = servicos.findIndex(s=>s.nome === os.servicoNome);
+    if(servIdx >= 0) $('servicoSelect').value = servIdx;
+
+    pausasList = [];
+
+    renderPausasInputs();
+
+    refreshAll();
+
+    alert('Edite os dados e salve novamente.');
+};
+
+window.editarCliente = i => {
+
+    $('editClienteIndex').value = i;
+    $('nomeCliente').value = clientes[i].nome;
+    $('telCliente').value = clientes[i].tel || '';
+
+    $('btnCancelClienteEdit').style.display = 'block';
+};
+
+window.excluirCliente = i => {
+
+    if(confirm('Excluir cliente?')){
+
+        clientes.splice(i,1);
+
+        localStorage.setItem(
+            STORAGE.clientes,
+            JSON.stringify(clientes)
+        );
+
+        refreshAll();
+    }
+};
+
+function salvarCliente(){
+
+    let idx = parseInt($('editClienteIndex').value);
+
+    let nome = $('nomeCliente').value.trim();
+
+    if(!nome) return;
+
+    let tel = $('telCliente').value.trim();
+
+    if(idx === -1){
+        clientes.push({nome,tel});
+    }else{
+        clientes[idx] = {nome,tel};
+    }
+
+    localStorage.setItem(
+        STORAGE.clientes,
+        JSON.stringify(clientes)
+    );
+
+    $('nomeCliente').value = '';
+    $('telCliente').value = '';
+    $('editClienteIndex').value = '-1';
+
+    $('btnCancelClienteEdit').style.display = 'none';
+
+    refreshAll();
+}
+
+window.editarServico = i => {
+
+    $('editServicoIndex').value = i;
+
+    $('nomeServicoInput').value = servicos[i].nome;
+    $('valorServicoInput').value = servicos[i].valor;
+
+    $('btnCancelServicoEdit').style.display = 'block';
+};
+
+window.excluirServico = i => {
+
+    if(confirm('Excluir serviço?')){
+
+        servicos.splice(i,1);
+
+        localStorage.setItem(
+            STORAGE.servicos,
+            JSON.stringify(servicos)
+        );
+
+        refreshAll();
+    }
+};
+
+function salvarServico(){
+
+    let idx = parseInt($('editServicoIndex').value);
+
+    let nome = $('nomeServicoInput').value.trim();
+    let valor = parseFloat($('valorServicoInput').value);
+
+    if(!nome || valor <= 0) return;
+
+    if(idx === -1){
+        servicos.push({nome,valor});
+    }else{
+        servicos[idx] = {nome,valor};
+    }
+
+    localStorage.setItem(
+        STORAGE.servicos,
+        JSON.stringify(servicos)
+    );
+
+    $('nomeServicoInput').value = '';
+    $('valorServicoInput').value = '';
+    $('editServicoIndex').value = '-1';
+
+    $('btnCancelServicoEdit').style.display = 'none';
+
+    refreshAll();
+}
+
+function renderHistoricoResumido(){
+
+    let container = $('listaHistoricoResumida');
+
+    if(historico.length === 0){
+        container.innerHTML = 'Nenhum serviço.';
+        return;
+    }
+
+    container.innerHTML = historico.slice(0,5).map(os=>`
+        <div class="list-item">
+
+            <div>
+
+                <strong>${os.data}</strong><br>
+
+                <small>
+                    ${escapeHtml(os.cliente)}
+                    |
+                    ${escapeHtml(os.servicoNome)}
+                    |
+                    ${formatMoneyBR(os.total)}
+                </small>
+
+            </div>
+
+        </div>
+    `).join('');
+}
+
+function abrirModalExtrato(){
+
+    let clienteNome = $('filtroClienteSelect').value;
+    let inicio = $('filtroDataInicio').value;
+    let fim = $('filtroDataFim').value;
+
+    let lista = historico.filter(os=>{
+
+        if(clienteNome && os.cliente !== clienteNome)
+            return false;
+
+        if(inicio && os.data < inicio)
+            return false;
+
+        if(fim && os.data > fim)
+            return false;
+
+        return true;
+    });
+
+    let html = `
+        <div class="modal-extrato" id="modalExtrato">
+
+            <div class="modal-extrato-content">
+
+                <div style="padding:16px;" id="extratoPrintContent">
+
+                    <div class="extrato-header-empresa">
+                        <h2>🌾 EXTRATO DE SERVIÇOS</h2>
+                        <p>Nilton Serviços Agrícolas</p>
+                    </div>
+
+                    ${lista.map(os=>`
+                        <div class="extrato-cliente">
+
+                            <div class="cliente-titulo">
+                                ${escapeHtml(os.cliente)}
+                            </div>
+
+                            <table class="extrato-table-mobile">
+
+                                <tr>
+                                    <th>Data</th>
+                                    <td>${os.data}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Serviço</th>
+                                    <td>${escapeHtml(os.servicoNome)}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Horas</th>
+                                    <td>${decimalToHoursMinutes(os.horasEfetivas)}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Valor Hora</th>
+                                    <td>${formatMoneyBR(os.valorHora)}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Total</th>
+                                    <td>${formatMoneyBR(os.total)}</td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+                    `).join('')}
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button class="btn btn-primary"
+                        id="btnPrintExtrato">
+                        📸 Salvar JPG
+                    </button>
+
+                    <button class="btn btn-secondary"
+                        id="btnFecharModal">
+                        Fechar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend',html);
+
+    $('btnFecharModal').onclick = ()=>{
+        $('modalExtrato').remove();
+    };
+
+    $('btnPrintExtrato').onclick = async ()=>{
+
+        const loading = document.createElement('div');
+
+        loading.className = 'loading-overlay';
+
+        loading.innerHTML = 'Gerando imagem...';
+
+        document.body.appendChild(loading);
+
+        try{
+
+            const canvas = await html2canvas(
+                $('extratoPrintContent'),
+                {
+                    scale:2,
+                    backgroundColor:'#fff'
+                }
+            );
+
+            const link = document.createElement('a');
+
+            link.download = `extrato_${Date.now()}.jpg`;
+
+            link.href = canvas.toDataURL(
+                'image/jpeg',
+                0.95
+            );
+
+            link.click();
+
+        }catch(e){
+
+            alert('Erro ao gerar imagem.');
+
+        }finally{
+
+            loading.remove();
+        }
+    };
+}
+
+function calcularSimulador(){
+
+    let idx = $('servicoCalcSelect').value;
+
+    if(idx === '') return;
+
+    let horas = toHorasDecimal(
+        $('horasTrabalhadas').value
+    );
+
+    let serv = servicos[idx];
+
+    let total = horas * serv.valor;
+
+    $('resultadoSimulador').innerHTML = `
+        💰 ${formatMoneyBR(total)}
+    `;
+}
+
+function refreshAll(){
+
+    refreshClientesSelect();
+    refreshServicosSelects();
+    renderClientesList();
+    renderServicosList();
+    renderUltimasOS();
+    renderHistoricoResumido();
+}
+
+function setupNavigation(){
+
+    document.querySelectorAll('.nav-item')
+        .forEach(btn=>{
+
+            btn.addEventListener('click',()=>{
+
+                document.querySelectorAll('.tab')
+                    .forEach(t=>t.style.display='none');
+
+                document.querySelectorAll('.nav-item')
+                    .forEach(b=>b.classList.remove('active'));
+
+                $(btn.dataset.tab).style.display='block';
+
+                btn.classList.add('active');
+            });
+        });
+}
+
+function init(){
+
+    $('dataOS').valueAsDate = new Date();
+
+    setupNavigation();
+
+    refreshAll();
+
+    renderPausasInputs();
+
+    $('btnAdicionarPausa').onclick = addNovaPausa;
+
+    $('btnSalvarOS').onclick = salvarOS;
+
+    $('btnLimparOS').onclick = limparCamposOS;
+
+    $('btnSaveCliente').onclick = salvarCliente;
+
+    $('btnSaveServico').onclick = salvarServico;
+
+    $('btnVisualizarExtrato').onclick = abrirModalExtrato;
+
+    $('btnFiltrar').onclick = abrirModalExtrato;
+
+    $('btnCalcular').onclick = calcularSimulador;
+
+    $('btnLimparFiltros').onclick = ()=>{
+
+        $('filtroClienteSelect').value = '';
+        $('filtroDataInicio').value = '';
+        $('filtroDataFim').value = '';
+    };
+}
+
+init();
+
+</script>
+
+</body>
+</html>
